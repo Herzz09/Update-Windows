@@ -1,11 +1,11 @@
 
 :: Header:
 :: dev: Herzz09
-:: date: 29/11/2026
+:: date: 11/29/2026
 :: name: Update-Programs.bat
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 1. Initials commands
+:: 1. | Initials commands
 @echo off
 chcp 65001>nul
 title Update Programs
@@ -13,7 +13,7 @@ cls
 echo.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 2. Create Data and Log
+:: 2. | Create Data and Log
 set "Phase=%~1"
 set "IsAdmin=0"
 net session >nul 2>&1
@@ -40,7 +40,7 @@ set "UPD_STUCK=%TEMP%\upd_stuck_%RunStart%.txt"
 set "StepView=1"
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3. Select the linguage
+:: 3. | Select the linguage
 if "%Phase%"=="ADMIN" goto Admin_Lang
 echo Select your prefered language
 echo.
@@ -63,7 +63,7 @@ if "%~4"=="SP" goto 2
 goto 3
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3.1. English
+:: 3.1. | English
 :1
 cls
 echo.
@@ -102,7 +102,7 @@ set "M_ADMIN_LOG=Starting the administrator step"
 goto Begin
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3.2. Spanish
+:: 3.2. | Spanish
 :2
 cls
 echo.
@@ -141,7 +141,7 @@ set "M_ADMIN_LOG=Iniciando el paso de administrador"
 goto Begin
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3.3. Portuguese
+:: 3.3. | Portuguese
 :3
 cls
 echo.
@@ -180,7 +180,7 @@ set "M_ADMIN_LOG=Iniciando o passo de administrador"
 goto Begin
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3.4. For the language chosen
+:: 3.4. | For each language chosen
 :Begin
 title %M_TITLE%
 if "%Phase%"=="ADMIN" goto AdminPhase
@@ -188,10 +188,10 @@ call :LogStart
 call :Log INFO "%M_LANG%"
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4. Start updates
+:: 4. | Start updates
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.1 Run Winget
+:: 4.1 | Run Winget
 :Winget
 call :WatchStart
 call :Log UPDATE "%M_WINGET%"
@@ -199,7 +199,7 @@ call :WingetRun
 if "%IsAdmin%"=="0" goto AdminLaunch
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.1.1. Updating Windows drivers
+:: 4.1.1. | :Windows_Drivers | Updating Windows drivers
 :Windows_Drivers
 cls
 echo.
@@ -208,7 +208,7 @@ call :Log INFO "%M_WINDOWS%"
 call :WindowsRun
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.1.2. Status error
+:: 4.1.2. | :Error | Status error
 :Error
 if not "%ErrCount%"=="0" (
     echo.
@@ -220,13 +220,13 @@ call :Report
 call :WatchStop
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.1.3. Status restart
+:: 4.1.3. | :Restart | Status restart
 :Restart
 call :Log INFO "%M_RESTART%"
 shutdown -r -t 60
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.2. For all exits
+:: 4.2. | For all exits
 cls
 echo.
 echo %M_REPORT% %ReportName%
@@ -235,7 +235,7 @@ echo %M_DONE%
 goto Cancel_%LANG_ID%
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.2.1 Cancel in English
+:: 4.2.1 | :Cancel_EN | Cancel in English
 :Cancel_EN
 choice /c Y /n /m "Do you want to cancel the restart [Y]? "
 shutdown -a
@@ -244,7 +244,7 @@ echo Restart canceled.
 goto Cancel_End
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.2.2 Cancel in Spanish
+:: 4.2.2 | Cancel_SP | Cancel in Spanish
 :Cancel_SP
 choice /c S /n /m "¿Quieres cancelar el reinicio [S]? "
 shutdown -a
@@ -253,7 +253,7 @@ echo Reinicio cancelado.
 goto Cancel_End
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-::4.2.3 Cancel in Portuguese
+::4.2.3 | :Cancel_Pt | Cancel in Portuguese
 :Cancel_PT
 choice /c S /n /m "Deseja cancelar o reinício [S]? "
 shutdown -a
@@ -266,10 +266,10 @@ timeout /t 3 /nobreak >nul
 exit 0
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.3. Administrator step: apps that need administrator rights and Windows Update
+:: 4.3. | Administrator step: apps that need administrator rights and Windows Update
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.3.1. Launcher admin
+:: 4.3.1. | :AdminLaunch
 :AdminLaunch
 call :WatchStop
 if defined UPD_STUCK del "%UPD_STUCK%" >nul 2>&1
@@ -280,7 +280,7 @@ if %errorlevel% == 1223 goto AdminDeclined
 exit 0
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.3.2. Declined admin
+:: 4.3.2. | :AdminDeclined
 :AdminDeclined
 call :Stamp AppStart
 call :Stamp AppFinish
@@ -290,7 +290,7 @@ call :ResultWU 1223
 goto Error
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.3.3 Phase Admin
+:: 4.3.3 | :AdminPhase
 :AdminPhase
 cls
 echo.
@@ -300,13 +300,13 @@ call :AdminRun
 goto Windows_Drivers
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 5. Helpers
+:: 5. | :LogStart | Helpers
 :LogStart
 powershell -NoProfile -Command "Add-Content -LiteralPath $env:LogFile -Value ([Environment]::NewLine + ([datetime]$env:StartIso).ToString($env:DateFmt) + ' | ' + '[INFO]'.PadRight(8) + ' | ' + $env:M_START) -Encoding UTF8"
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6 Log LEVEL "messages"
+:: 6. | :Log | Log LEVEL "messages"
 :Log
 set "LOGLVL=%~1"
 set "LOGMSG=%~2"
@@ -507,7 +507,7 @@ call :Result "winget upgrade --all" %WgRc%
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.8.3. | :WgFound
+:: 6.8.3. | :WgLoop
 :WgLoop
 set "AppCount=0"
 for /f "usebackq tokens=1,2* delims=|" %%I in ("%ListFile%") do (
