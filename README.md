@@ -53,7 +53,7 @@ Run `automation/create_schedule.bat` to start the script at the first logon of e
 
 ## Português
 
-Script em lote para Windows que atualiza seus aplicativos (via `winget`), o Windows e os drivers de uma só vez.
+Script em Batch para Windows que atualiza seus aplicativos (via `winget`), o Windows e os drivers de uma só vez.
 
 ### Recursos
 
@@ -94,7 +94,7 @@ Execute `automation/create_schedule.bat` para iniciar o script no primeiro logon
 
 ## Español
 
-Script por lotes para Windows que actualiza tus aplicaciones (con `winget`), Windows y los drivers de una sola vez.
+Script por Batch para Windows que actualiza tus aplicaciones (con `winget`), Windows y los drivers de una sola vez.
 
 ### Funciones
 
