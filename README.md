@@ -10,8 +10,6 @@
 
 A Windows batch script that updates your apps (via `winget`), Windows and drivers in a single run.
 
-##
-
 ## Languages
 
 **English** · [Português](#português) · [Español](#español)
