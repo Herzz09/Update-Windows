@@ -424,7 +424,7 @@ exit /b
 :: 6.7. | Title for each app updated; apps that need administrator go to the queue
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-::6.7.1. | :UpdApp
+:: 6.7.1. | :UpdApp | Title updates
 :UpdApp
 echo.
 echo ==============================================
@@ -437,14 +437,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%ScriptsDir%\update_run_app
 goto :UpdDone
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-::6.7.2. | :UpdDirect
+:: 6.7.2. | :UpdDirect | Direct Winget
 :UpdDirect
 set "SrcOpt="
 if not "%~2"=="-" set "SrcOpt=--source %~2"
 winget upgrade --id "%~1" --exact %SrcOpt% --include-unknown --accept-package-agreements --accept-source-agreements --silent
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-::6.7.3. | :UpdDone
+:: 6.7.3. | :UpdDone | Hex for each error code
 :UpdDone
 set "WgRc=%errorlevel%"
 call :Stamp AppFinish
@@ -460,13 +460,13 @@ if /i "%Hex%"=="0x8A15007D" goto :UpdResult
 goto :UpdQueue
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-::6.7.4. | :UpdResult
+:: 6.7.4. | :UpdResult | Result update
 :UpdResult
 call :Result "%~3" %WgRc%
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-::6.7.5. | :UpdQueue
+:: 6.7.5. | :UpdQueue | Queue update
 :UpdQueue
 >>"%QueueFile%" echo %~1^|%~2^|%~3
 echo.
@@ -478,7 +478,7 @@ exit /b
 :: 6.8. | Lists the apps with updates using Scripts\update_list_apps.ps1
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.8.1. | :WingetRun
+:: 6.8.1. | :WingetRun | Run winget to updates
 :WingetRun
 set "ListFile=%TEMP%\upd_apps_%RunStart%.txt"
 if exist "%ListFile%" del "%ListFile%" >nul 2>&1
@@ -498,7 +498,7 @@ call :Result "winget" 9009
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.8.2. | :WgFound
+:: 6.8.2. | :WgFound | Redirect the results
 :WgFound
 echo.
 echo %M_CHECK%
@@ -525,7 +525,7 @@ call :Result "winget upgrade --all" %WgRc%
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.8.3. | :WgFound
+:: 6.8.3. | :WgLoop | Call in tthe logs
 :WgLoop
 set "AppCount=0"
 for /f "usebackq tokens=1,2* delims=|" %%I in ("%ListFile%") do (
