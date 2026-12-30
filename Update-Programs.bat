@@ -1,11 +1,12 @@
 
-:: Header:
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:: 0.0 | Header:
 :: dev: Herzz09
-:: date: 11/29/2026
+:: date: 29/11/2026
 :: name: Update-Programs.bat
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 1. | Initials commands
+:: 1.0 | Initials commands
 @echo off
 chcp 65001>nul
 title Update Programs
@@ -13,11 +14,19 @@ cls
 echo.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 2. | Create Data and Log
+:: 2.0 | Create Data and Log
 set "Phase=%~1"
 set "IsAdmin=0"
 net session >nul 2>&1
 if %errorlevel% == 0 set "IsAdmin=1"
+set "DropFlag=%TEMP%\upd_drop_admin.flag"
+if /i "%~1"=="ADMIN" goto :AfterDrop
+if "%IsAdmin%"=="0" (del "%DropFlag%" >nul 2>&1 & goto :AfterDrop)
+if exist "%DropFlag%" (del "%DropFlag%" >nul 2>&1 & goto :AfterDrop)
+echo.>"%DropFlag%"
+explorer.exe "%~f0"
+exit /b
+:AfterDrop
 set "DataDir=%~dp0Data"
 set "ScriptsDir=%~dp0Scripts"
 if not exist "%DataDir%" mkdir "%DataDir%" >nul
@@ -34,13 +43,13 @@ set "ErrCount=0"
 if "%Phase%"=="ADMIN" set "ErrCount=%~5"
 set "ReportName=report.txt"
 set "ReportFile=%~dp0%ReportName%"
-set "QueueFile=%TEMP%\upd_admin_%RunStart%.txt"
+set "QueueFile=%DataDir%\upd_admin_%RunStart%.txt"
 set "StopFile=%TEMP%\upd_stop_%RunStart%%Phase%.txt"
 set "UPD_STUCK=%TEMP%\upd_stuck_%RunStart%.txt"
 set "StepView=1"
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3. | Select the linguage
+:: 3.0 | Select the linguage
 if "%Phase%"=="ADMIN" goto Admin_Lang
 echo Select your prefered language
 echo.
@@ -63,7 +72,7 @@ if "%~4"=="SP" goto 2
 goto 3
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3.1. | English
+:: 3.1. | :1 | English
 :1
 cls
 echo.
@@ -102,7 +111,7 @@ set "M_ADMIN_LOG=Starting the administrator step"
 goto Begin
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3.2. | Spanish
+:: 3.2. | :2 | Spanish
 :2
 cls
 echo.
@@ -141,7 +150,7 @@ set "M_ADMIN_LOG=Iniciando el paso de administrador"
 goto Begin
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3.3. | Portuguese
+:: 3.3. | :3 | Portuguese
 :3
 cls
 echo.
@@ -180,7 +189,7 @@ set "M_ADMIN_LOG=Iniciando o passo de administrador"
 goto Begin
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 3.4. | For each language chosen
+:: 3.4. | :Begin | For each language chosen
 :Begin
 title %M_TITLE%
 if "%Phase%"=="ADMIN" goto AdminPhase
@@ -188,10 +197,10 @@ call :LogStart
 call :Log INFO "%M_LANG%"
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4. | Start updates
+:: 4.0 | Start updates
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.1 | Run Winget
+:: 4.1 | :Winget | Run Winget
 :Winget
 call :WatchStart
 call :Log UPDATE "%M_WINGET%"
@@ -226,7 +235,7 @@ call :Log INFO "%M_RESTART%"
 shutdown -r -t 60
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.2. | For all exits
+:: 4.2. For all exits
 cls
 echo.
 echo %M_REPORT% %ReportName%
@@ -266,10 +275,10 @@ timeout /t 3 /nobreak >nul
 exit 0
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.3. | Administrator step: apps that need administrator rights and Windows Update
+:: 4.3. Administrator step: apps that need administrator rights and Windows Update
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.3.1. | :AdminLaunch
+:: 4.3.1. | :AdminLaunch | Launcher admin
 :AdminLaunch
 call :WatchStop
 if defined UPD_STUCK del "%UPD_STUCK%" >nul 2>&1
@@ -280,7 +289,7 @@ if %errorlevel% == 1223 goto AdminDeclined
 exit 0
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.3.2. | :AdminDeclined
+:: 4.3.2. | :AdminDeclined | Declined admin
 :AdminDeclined
 call :Stamp AppStart
 call :Stamp AppFinish
@@ -290,7 +299,7 @@ call :ResultWU 1223
 goto Error
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.3.3 | :AdminPhase
+:: 4.3.3 | :AdminPhase | Phase admin
 :AdminPhase
 cls
 echo.
@@ -300,13 +309,13 @@ call :AdminRun
 goto Windows_Drivers
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 5. | :LogStart | Helpers
+:: 5.0 | :LogStart | Helpers
 :LogStart
 powershell -NoProfile -Command "Add-Content -LiteralPath $env:LogFile -Value ([Environment]::NewLine + ([datetime]$env:StartIso).ToString($env:DateFmt) + ' | ' + '[INFO]'.PadRight(8) + ' | ' + $env:M_START) -Encoding UTF8"
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6. | :Log | Log LEVEL "messages"
+:: 6.0 | :Log | Log LEVEL "messages"
 :Log
 set "LOGLVL=%~1"
 set "LOGMSG=%~2"
@@ -412,7 +421,7 @@ call :Detail WU "Windows Update / Drivers" OK 0
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.7. | :UpdApp | Title for each app updated; apps that need administrator go to the queue
+:: 6.7. | Title for each app updated; apps that need administrator go to the queue
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 ::6.7.1. | :UpdApp
@@ -466,7 +475,7 @@ call :Log WARN "%M_APP% %~3 %M_QUEUED%"
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.8. | :WingetRun | Lists the apps with updates using Scripts\update_list_apps.ps1
+:: 6.8. | Lists the apps with updates using Scripts\update_list_apps.ps1
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 :: 6.8.1. | :WingetRun
@@ -499,15 +508,24 @@ if exist "%ListFile%" goto :WgLoop
 call :Log WARN "%M_FALLBACK%"
 echo.
 echo %M_FALLBACK%
+
+:WingetAll
 call :Stamp AppStart
 winget upgrade --all --include-unknown --accept-package-agreements --accept-source-agreements --silent
 set "WgRc=%errorlevel%"
 call :Stamp AppFinish
+if "%WgRc%"=="0" goto :WingetAllResult
+if "%IsAdmin%"=="1" goto :WingetAllResult
+>>"%QueueFile%" echo ALL^|-^|winget upgrade --all
+call :Log WARN "%M_APP% winget upgrade --all %M_QUEUED%"
+exit /b
+
+:WingetAllResult
 call :Result "winget upgrade --all" %WgRc%
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.8.3. | :WgLoop
+:: 6.8.3. | :WgFound
 :WgLoop
 set "AppCount=0"
 for /f "usebackq tokens=1,2* delims=|" %%I in ("%ListFile%") do (
@@ -522,7 +540,7 @@ exit /b
 :: 6.9. | :AdminRun | Updates, as administrator, the apps that were queued
 :AdminRun
 if not exist "%QueueFile%" exit /b
-for /f "usebackq tokens=1,2* delims=|" %%I in ("%QueueFile%") do call :UpdApp "%%I" "%%J" "%%K"
+for /f "usebackq tokens=1,2* delims=|" %%I in ("%QueueFile%") do if "%%I"=="ALL" (call :WingetAll) else (call :UpdApp "%%I" "%%J" "%%K")
 del "%QueueFile%" >nul 2>&1
 exit /b
 
@@ -553,17 +571,17 @@ if exist "%ScriptsDir%\update_register.ps1" powershell -NoProfile -ExecutionPoli
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.13. | :WatchStart / :WatchStop | Hidden helper that presses OK by itself on single-button message boxes of the installers
+:: 6.13. | Hidden helper that presses OK by itself on single-button message boxes of the installers
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.13.1. | :WatchStart 
+:: 6.13.1. | :WatchStart  | Start update_autook.ps1
 :WatchStart
 if exist "%StopFile%" del "%StopFile%" >nul 2>&1
 if exist "%ScriptsDir%\update_autook.ps1" start "" /min powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%ScriptsDir%\update_autook.ps1" -StopFile "%StopFile%"
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.13.2. | :WatchStart 
+:: 6.13.2. | :WatchStop | Stop update_autook.ps1
 :WatchStop
 echo.>"%StopFile%"
 exit /b
