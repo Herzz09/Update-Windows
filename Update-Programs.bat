@@ -235,7 +235,7 @@ call :Log INFO "%M_RESTART%"
 shutdown -r -t 60
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 4.2. For all exits
+:: 4.2. | For all exits
 cls
 echo.
 echo %M_REPORT% %ReportName%
