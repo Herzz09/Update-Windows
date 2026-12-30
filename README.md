@@ -51,6 +51,47 @@ Run `automation/create_schedule.bat` to start the script at the first logon of e
 
 ---
 
+## Español
+
+Script por Batch para Windows que actualiza tus aplicaciones (con `winget`), Windows y los drivers de una sola vez.
+
+### Funciones
+
+- Interfaz en inglés, español o portugués
+- Actualiza las apps una por una y deja para el final las que requieren administrador
+- Instala actualizaciones de Windows y de drivers (módulo `PSWindowsUpdate`)
+- Responde solo a las ventanas de instaladores que únicamente piden “OK”
+- Guarda un registro en `data/` y un informe final en `report.txt`
+
+### Requisitos
+
+Windows 10 u 11, internet y una cuenta de administrador. Si falta `winget`, el script intenta instalarlo.
+
+### Cómo descargar
+
+1. [Descarga el ZIP](https://github.com/Herzz09/Update-Programs/archive/refs/heads/main.zip) (o haz clic en **Code → Download ZIP**).
+2. Extrae **todos** los archivos. Mantén la carpeta `scripts` junto a `Update-Programs.bat`.
+
+O con Git:
+
+```
+git clone https://github.com/Herzz09/Update-Programs.git
+```
+
+### Cómo usar
+
+1. Guarda tu trabajo y cierra los programas.
+2. Haz doble clic en `Update-Programs.bat`.
+3. Elige el idioma y acepta el aviso de administrador.
+
+> **Atención:** el PC se reinicia 60 segundos después de terminar. Para cancelar, pulsa `S` (español/portugués) o `Y` (inglés). Los instaladores bloqueados pueden cerrarse a la fuerza.
+
+### Automatización diaria (opcional)
+
+Ejecuta `automation/create_schedule.bat` para iniciar el script en el primer inicio de sesión de cada día (aún eliges el idioma). Ejecuta `automation/remove_chedule.bat` para eliminar la tarea. Si mueves la carpeta, crea la tarea de nuevo.
+
+---
+
 ## Português
 
 Script em Batch para Windows que atualiza seus aplicativos (via `winget`), o Windows e os drivers de uma só vez.
@@ -91,42 +132,3 @@ git clone https://github.com/Herzz09/Update-Programs.git
 Execute `automation/create_schedule.bat` para iniciar o script no primeiro logon de cada dia (você ainda escolhe o idioma). Execute `automation/remove_chedule.bat` para remover a tarefa. Se mover a pasta, crie a tarefa de novo.
 
 ---
-
-## Español
-
-Script por Batch para Windows que actualiza tus aplicaciones (con `winget`), Windows y los drivers de una sola vez.
-
-### Funciones
-
-- Interfaz en inglés, español o portugués
-- Actualiza las apps una por una y deja para el final las que requieren administrador
-- Instala actualizaciones de Windows y de drivers (módulo `PSWindowsUpdate`)
-- Responde solo a las ventanas de instaladores que únicamente piden “OK”
-- Guarda un registro en `data/` y un informe final en `report.txt`
-
-### Requisitos
-
-Windows 10 u 11, internet y una cuenta de administrador. Si falta `winget`, el script intenta instalarlo.
-
-### Cómo descargar
-
-1. [Descarga el ZIP](https://github.com/Herzz09/Update-Programs/archive/refs/heads/main.zip) (o haz clic en **Code → Download ZIP**).
-2. Extrae **todos** los archivos. Mantén la carpeta `scripts` junto a `Update-Programs.bat`.
-
-O con Git:
-
-```
-git clone https://github.com/Herzz09/Update-Programs.git
-```
-
-### Cómo usar
-
-1. Guarda tu trabajo y cierra los programas.
-2. Haz doble clic en `Update-Programs.bat`.
-3. Elige el idioma y acepta el aviso de administrador.
-
-> **Atención:** el PC se reinicia 60 segundos después de terminar. Para cancelar, pulsa `S` (español/portugués) o `Y` (inglés). Los instaladores bloqueados pueden cerrarse a la fuerza.
-
-### Automatización diaria (opcional)
-
-Ejecuta `automation/create_schedule.bat` para iniciar el script en el primer inicio de sesión de cada día (aún eliges el idioma). Ejecuta `automation/remove_chedule.bat` para eliminar la tarea. Si mueves la carpeta, crea la tarea de nuevo.
