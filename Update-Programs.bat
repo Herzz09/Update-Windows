@@ -323,7 +323,7 @@ powershell -NoProfile -Command "Add-Content -LiteralPath $env:LogFile -Value ((G
 exit /b
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-:: 6.1. | :ToHex | Number of each exitcode
+:: 6.1. | :ToHex | Number of each exit code
 :ToHex
 for /f "usebackq delims=" %%H in (`powershell -NoProfile -Command "'0x{0:X8}' -f %~1"`) do set "Hex=%%H"
 exit /b
